@@ -24,6 +24,7 @@ import { useEditorBroadcast } from "./editor/useEditorBroadcast";
 import { useEditorFileUploads } from "./editor/useEditorFileUploads";
 import { useEditorSceneApi } from "./editor/useEditorSceneApi";
 import { useEditorGridStep } from "./editor/useEditorGridStep";
+import { useSpaceWheelZoom } from "./editor/useSpaceWheelZoom";
 import { useKeyboardLayoutFix } from "./editor/useKeyboardLayoutFix";
 import { DEFAULT_GRID_STEP } from "../components/GridStepSelector";
 
@@ -186,6 +187,7 @@ const ExcalidrawEditor: React.FC = () => {
       setIsReady,
     });
   useEditorGridStep({ excalidrawAPI, isReady, gridStep });
+  useSpaceWheelZoom(editorContainerRef, isReady);
   const persistenceRefs = React.useMemo(
     () => ({
       currentDrawingVersion: currentDrawingVersionRef,
