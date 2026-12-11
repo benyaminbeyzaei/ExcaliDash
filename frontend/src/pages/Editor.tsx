@@ -26,6 +26,7 @@ import { useEditorSceneApi } from "./editor/useEditorSceneApi";
 import { useEditorGridStep } from "./editor/useEditorGridStep";
 import { useSpaceWheelZoom } from "./editor/useSpaceWheelZoom";
 import { useKeyboardLayoutFix } from "./editor/useKeyboardLayoutFix";
+import { useKeepTextEditingOnWindowBlur } from "./editor/useKeepTextEditingOnWindowBlur";
 import { DEFAULT_GRID_STEP } from "../components/GridStepSelector";
 
 export const Editor: React.FC = () => {
@@ -37,6 +38,7 @@ export const Editor: React.FC = () => {
 
 const ExcalidrawEditor: React.FC = () => {
   useKeyboardLayoutFix();
+  useKeepTextEditingOnWindowBlur();
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const location = useLocation();
